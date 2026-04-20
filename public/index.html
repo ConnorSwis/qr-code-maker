@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Generate branded QR codes with custom colors, logos, and downloadable PNG/SVG output."
+    />
+    <title>QR Maker</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script
+      defer
+      src="https://unpkg.com/qr-code-styling@1.6.0/lib/qr-code-styling.js"
+    ></script>
+    <script defer src="/assets/js/app.js"></script>
+  </head>
+  <body>
+    <header class="container header">
+      <h1>QR Maker</h1>
+      <p>Create a QR code with a center logo. Download as PNG or SVG.</p>
+    </header>
+
+    <main class="container grid">
+      <section class="panel">
+        <h2>Content</h2>
+        <label class="field">
+          <span>QR Data</span>
+          <input
+            id="dataInput"
+            type="text"
+            placeholder="https://example.com"
+            value="https://example.com"
+          />
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Size (px)</span>
+            <input
+              id="sizeInput"
+              type="number"
+              min="128"
+              max="1024"
+              step="8"
+              value="320"
+            />
+          </label>
+          <label class="field">
+            <span>Margin</span>
+            <input
+              id="marginInput"
+              type="number"
+              min="0"
+              max="32"
+              step="1"
+              value="4"
+            />
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Dot Style</span>
+            <select id="dotStyle">
+              <option value="square">Square</option>
+              <option value="dots">Dots</option>
+              <option value="rounded">Rounded</option>
+              <option value="classy">Classy</option>
+              <option value="classy-rounded">Classy Rounded</option>
+              <option value="extra-rounded">Extra Rounded</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Corner Style</span>
+            <select id="cornerStyle">
+              <option value="square">Square</option>
+              <option value="dot">Dot</option>
+              <option value="extra-rounded">Extra Rounded</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Foreground</span>
+            <input id="foregroundInput" type="color" value="#111111" />
+          </label>
+          <label class="field">
+            <span>Background</span>
+            <input id="backgroundInput" type="color" value="#ffffff" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Error Correction</span>
+          <select id="ecLevel">
+            <option value="L">L (7%)</option>
+            <option value="M" selected>M (15%)</option>
+            <option value="Q">Q (25%)</option>
+            <option value="H">H (30%)</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Logo</h2>
+        <label class="field">
+          <span>Upload Logo (PNG/SVG/JPG)</span>
+          <input id="logoInput" type="file" accept="image/*,image/svg+xml" />
+        </label>
+        <label class="field">
+          <span>Logo Size (% of QR)</span>
+          <input id="logoSize" type="range" min="10" max="80" value="22" />
+        </label>
+        <label class="checkbox">
+          <input id="logoMarginToggle" type="checkbox" checked />
+          <span>Add white padding around logo</span>
+        </label>
+        <small class="muted"
+          >Background modules behind the logo are automatically hidden.</small
+        >
+      </section>
+
+      <section class="panel preview">
+        <div class="qr-wrap">
+          <div id="qr"></div>
+        </div>
+        <div class="actions">
+          <button id="downloadPng">Download PNG</button>
+          <button id="downloadSvg">Download SVG</button>
+          <label class="field filename">
+            <span>Filename</span>
+            <input id="filename" type="text" value="qr-code" />
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <span>Created by Connor J. Swislow</span>
+    </footer>
+  </body>
+</html>
